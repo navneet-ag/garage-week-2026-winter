@@ -514,7 +514,9 @@ function shouldRouteToSubmissionService(actionType) {
   return SUPPORTED_SUBMISSION_ACTION_TYPES.includes(actionType);
 }
 
-async function setupForm(formDef, { pathname, block, editMode = false } = {}) {
+async function setupForm(formDef, {
+  pathname, sheet, block, editMode = false,
+} = {}) {
   const submitProps = formDef?.properties?.['fd:submit'];
   const actionType = submitProps?.actionName || formDef?.properties?.actionType;
   if (shouldRouteToSubmissionService(actionType)) {
@@ -557,6 +559,8 @@ async function setupForm(formDef, { pathname, block, editMode = false } = {}) {
   form.dataset.redirectUrl = def.redirectUrl || '';
   form.dataset.thankYouMsg = def.thankYouMsg || '';
   form.dataset.action = def.action || pathname?.split('.json')[0];
+  // the tab the form was read from (?sheet= on the form link); the collector needs it too
+  if (sheet) form.dataset.sheet = sheet;
   form.dataset.id = def.id;
   return { form, afbForm };
 }
@@ -567,13 +571,24 @@ export async function renderForm(formDef, element) {
   return { form, afbForm };
 }
 
+// A workbook with extra tabs (e.g. submit-action-*) publishes as multi-sheet.
+// The form fields are in the shared-aem tab, or the default tab as a fallback.
+function pickFormSheet(data) {
+  if (data?.[':type'] !== 'multi-sheet') return data;
+  const sheet = data['shared-aem'] || data.data;
+  return sheet ? { ...sheet, ':type': 'sheet' } : data;
+}
+
 export default async function decorate(block) {
   let container = block.querySelector('a[href]');
   let formDef;
   let pathname;
+  let sheet;
   if (container) {
-    ({ pathname } = new URL(container.href));
-    formDef = await fetchForm(container.href);
+    const link = new URL(container.href);
+    ({ pathname } = link);
+    sheet = link.searchParams.get('sheet');
+    formDef = pickFormSheet(await fetchForm(container.href));
   } else {
     ({ container, formDef } = extractFormDefinition(block));
   }
@@ -582,6 +597,7 @@ export default async function decorate(block) {
   if (formDef) {
     ({ form, afbForm } = await setupForm(formDef, {
       pathname,
+      sheet,
       block,
       editMode: block.classList.contains('edit-mode'),
     }));
