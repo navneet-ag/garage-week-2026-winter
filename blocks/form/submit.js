@@ -1,4 +1,4 @@
-import { DEFAULT_THANK_YOU_MESSAGE, getSubmitBaseUrl } from './constant.js';
+import { DEFAULT_THANK_YOU_MESSAGE, DEV_SUBMISSION_SERVICE, getSubmitBaseUrl } from './constant.js';
 
 export function submitSuccess(e, form) {
   const { payload } = e;
@@ -85,7 +85,7 @@ async function prepareRequest(form) {
   let baseUrl = getSubmitBaseUrl();
   if (!baseUrl) {
     // eslint-disable-next-line prefer-template
-    baseUrl = 'https://forms.adobe.com/adobe/forms/af/submit/';
+    baseUrl = DEV_SUBMISSION_SERVICE;
     url = baseUrl + btoa(`${form.dataset.action}.json`);
   } else {
     url = form.dataset.action;
