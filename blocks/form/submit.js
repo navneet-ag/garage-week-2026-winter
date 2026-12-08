@@ -82,11 +82,10 @@ async function prepareRequest(form) {
   };
   const body = { data: payload };
   let url;
-  let baseUrl = getSubmitBaseUrl();
+  const baseUrl = getSubmitBaseUrl();
   if (!baseUrl) {
-    // eslint-disable-next-line prefer-template
-    baseUrl = DEV_SUBMISSION_SERVICE;
-    url = baseUrl + btoa(`${form.dataset.action}.json`);
+    // The dev collector is called directly (no Fastly), so the path is plain, not base64.
+    url = `${DEV_SUBMISSION_SERVICE.replace(/\/$/, '')}${form.dataset.action}.json`;
   } else {
     url = form.dataset.action;
   }
