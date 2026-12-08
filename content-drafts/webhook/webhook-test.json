@@ -1,0 +1,24 @@
+{
+  "shared-aem": {
+    "total": 4,
+    "offset": 0,
+    "limit": 4,
+    "data": [
+      { "Name": "name", "Type": "text", "Label": "Name", "Placeholder": "Jane Doe", "Mandatory": "true", "Value": "", "Action": "" },
+      { "Name": "email", "Type": "email", "Label": "Email", "Placeholder": "jane@example.com", "Mandatory": "true", "Value": "", "Action": "" },
+      { "Name": "message", "Type": "textarea", "Label": "Message", "Placeholder": "Your message", "Mandatory": "", "Value": "", "Action": "" },
+      { "Name": "btn_submit", "Type": "submit", "Label": "Send", "Placeholder": "", "Mandatory": "", "Value": "Thanks, your message was sent.", "Action": "https://main--garage-week-2026-winter--navneet-ag.aem.page/forms/webhook-test" }
+    ]
+  },
+  "submit-action-webhook": {
+    "total": 1,
+    "offset": 0,
+    "limit": 1,
+    "data": [
+      { "Id": "webhook-test" }
+    ]
+  },
+  ":version": 3,
+  ":names": ["shared-aem", "submit-action-webhook"],
+  ":type": "multi-sheet"
+}
