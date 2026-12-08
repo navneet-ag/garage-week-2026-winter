@@ -85,7 +85,9 @@ async function prepareRequest(form) {
   const baseUrl = getSubmitBaseUrl();
   if (!baseUrl) {
     // The dev collector is called directly (no Fastly), so the path is plain, not base64.
-    url = `${DEV_SUBMISSION_SERVICE.replace(/\/$/, '')}${form.dataset.action}.json`;
+    // ?sheet= tells the collector which tab of a multi-sheet workbook is the form
+    const sheetQuery = form.dataset.sheet ? `?sheet=${encodeURIComponent(form.dataset.sheet)}` : '';
+    url = `${DEV_SUBMISSION_SERVICE.replace(/\/$/, '')}${form.dataset.action}.json${sheetQuery}`;
   } else {
     url = form.dataset.action;
   }
