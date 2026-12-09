@@ -74,9 +74,6 @@ export const SUBMISSION_SERVICE = 'https://forms.adobe.com/adobe/forms/af/submit
 // Request: POST <this>/<base64(form path + .json)> with header x-adobe-form-hostname.
 export const DEV_SUBMISSION_SERVICE = 'https://94ye08ajri.execute-api.ap-south-1.amazonaws.com/vega/forms-collector/1.10.2/';
 
-// Submit action types routed to the submission service. Add a new connector type here, once.
-export const SUPPORTED_SUBMISSION_ACTION_TYPES = ['spreadsheet', 'aep', 'webhook'];
-
 export function setSubmitBaseUrl(url) {
   submitBaseUrl = url;
 }
