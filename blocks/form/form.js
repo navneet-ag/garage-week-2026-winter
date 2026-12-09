@@ -513,8 +513,8 @@ function loadFormCustomStyles(formDef) {
 // The rule engine submits with a plain fetch and no x-adobe-form-hostname header, which the
 // production gateway adds. The dev collector is called directly, so add it for that URL only.
 function addHostnameHeaderForDevCollector() {
-  if (window.__devCollectorHeader) return;
-  window.__devCollectorHeader = true;
+  if (window.devCollectorHeaderAdded) return;
+  window.devCollectorHeaderAdded = true;
   const originalFetch = window.fetch;
   window.fetch = (input, init = {}) => {
     const url = typeof input === 'string' ? input : input?.url;

@@ -69,7 +69,8 @@ let submitBaseUrl = '';
 export const SUBMISSION_SERVICE = 'https://forms.adobe.com/adobe/forms/af/submit/';
 
 // GARAGE WEEK ONLY: every submission from this site goes to the dev collector (AWS 260153945418,
-// ap-south-1), for doc-based forms and for inline-editor (AEM) forms alike. Nothing here goes to prod.
+// ap-south-1), for doc-based forms and for inline-editor (AEM) forms alike.
+// Nothing here goes to prod.
 // Before this code is used outside garage week, choose the service per environment again.
 // Request: POST <this>/<base64(form path + .json)> with header x-adobe-form-hostname.
 export const DEV_SUBMISSION_SERVICE = 'https://94ye08ajri.execute-api.ap-south-1.amazonaws.com/vega/forms-collector/1.10.2/';
