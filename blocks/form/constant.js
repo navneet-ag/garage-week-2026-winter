@@ -65,14 +65,15 @@ export const defaultErrorMessages = {
 
 let submitBaseUrl = '';
 
+// Prod submission service. NOT used by this site: see DEV_SUBMISSION_SERVICE below.
 export const SUBMISSION_SERVICE = 'https://forms.adobe.com/adobe/forms/af/submit/';
 
-// Dev collector (AWS 260153945418, ap-south-1). Doc-based form submissions go here, not prod.
+// GARAGE WEEK ONLY: every submission from this site goes to the dev collector (AWS 260153945418,
+// ap-south-1), for doc-based forms and for inline-editor (AEM) forms alike.
+// Nothing here goes to prod.
+// Before this code is used outside garage week, choose the service per environment again.
 // Request: POST <this>/<base64(form path + .json)> with header x-adobe-form-hostname.
 export const DEV_SUBMISSION_SERVICE = 'https://94ye08ajri.execute-api.ap-south-1.amazonaws.com/vega/forms-collector/1.10.2/';
-
-// Submit action types routed to the submission service.
-export const SUPPORTED_SUBMISSION_ACTION_TYPES = ['spreadsheet', 'aep'];
 
 export function setSubmitBaseUrl(url) {
   submitBaseUrl = url;

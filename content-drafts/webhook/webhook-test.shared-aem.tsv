@@ -1,0 +1,5 @@
+Name	Type	Label	Placeholder	Mandatory	Value	Action
+name	text	Name	Jane Doe	true		
+email	email	Email	jane@example.com	true		
+message	textarea	Message	Your message			
+btn_submit	submit	Send			Thanks, your message was sent.	https://main--garage-week-2026-winter--navneet-ag.aem.page/forms/webhook-test
