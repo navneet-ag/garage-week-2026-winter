@@ -1,8 +1,7 @@
 import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 import transferRepeatableDOM, { insertAddButton, insertRemoveButton } from './components/repeat/repeat.js';
 import {
-  DEV_SUBMISSION_ACTION_TYPES, DEV_SUBMISSION_SERVICE, getSubmitBaseUrl, SUBMISSION_SERVICE,
-  SUPPORTED_SUBMISSION_ACTION_TYPES,
+  DEV_SUBMISSION_SERVICE, getSubmitBaseUrl, SUPPORTED_SUBMISSION_ACTION_TYPES,
 } from './constant.js';
 import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
@@ -538,14 +537,11 @@ async function setupForm(formDef, {
   const submitProps = formDef?.properties?.['fd:submit'];
   const actionType = submitProps?.actionName || formDef?.properties?.actionType;
   if (shouldRouteToSubmissionService(actionType)) {
+    // GARAGE WEEK ONLY: all supported action types go to the dev collector, never to prod.
     // Check if we're in an iframe and use parent window path if available
     const iframePath = window.frameElement ? window.parent.location.pathname
       : window.location.pathname;
-    formDef.action = SUBMISSION_SERVICE + btoa(pathname || iframePath);
-  } else if (DEV_SUBMISSION_ACTION_TYPES.includes(actionType)) {
-    const pagePath = window.frameElement ? window.parent.location.pathname
-      : window.location.pathname;
-    formDef.action = DEV_SUBMISSION_SERVICE.replace(/\/$/, '') + (pathname || pagePath);
+    formDef.action = DEV_SUBMISSION_SERVICE.replace(/\/$/, '') + (pathname || iframePath);
     addHostnameHeaderForDevCollector();
   } else {
     formDef.action = getSubmitBaseUrl() + (formDef.action || '');
