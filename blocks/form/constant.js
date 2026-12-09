@@ -74,6 +74,10 @@ export const DEV_SUBMISSION_SERVICE = 'https://94ye08ajri.execute-api.ap-south-1
 // Submit action types routed to the submission service.
 export const SUPPORTED_SUBMISSION_ACTION_TYPES = ['spreadsheet', 'aep'];
 
+// Action types of inline-editor (AEM) forms that go to the DEV collector, never to the prod
+// service above. The collector gets the plain page path and the x-adobe-form-hostname header.
+export const DEV_SUBMISSION_ACTION_TYPES = ['webhook'];
+
 export function setSubmitBaseUrl(url) {
   submitBaseUrl = url;
 }

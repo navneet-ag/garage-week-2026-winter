@@ -1,7 +1,8 @@
 import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 import transferRepeatableDOM, { insertAddButton, insertRemoveButton } from './components/repeat/repeat.js';
 import {
-  getSubmitBaseUrl, SUBMISSION_SERVICE, SUPPORTED_SUBMISSION_ACTION_TYPES,
+  DEV_SUBMISSION_ACTION_TYPES, DEV_SUBMISSION_SERVICE, getSubmitBaseUrl, SUBMISSION_SERVICE,
+  SUPPORTED_SUBMISSION_ACTION_TYPES,
 } from './constant.js';
 import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
@@ -514,6 +515,23 @@ function shouldRouteToSubmissionService(actionType) {
   return SUPPORTED_SUBMISSION_ACTION_TYPES.includes(actionType);
 }
 
+// The rule engine submits with a plain fetch and no x-adobe-form-hostname header, which the
+// production gateway adds. The dev collector is called directly, so add it for that URL only.
+function addHostnameHeaderForDevCollector() {
+  if (window.__devCollectorHeader) return;
+  window.__devCollectorHeader = true;
+  const originalFetch = window.fetch;
+  window.fetch = (input, init = {}) => {
+    const url = typeof input === 'string' ? input : input?.url;
+    if (url && url.startsWith(DEV_SUBMISSION_SERVICE)) {
+      const headers = new Headers(init.headers || (typeof input === 'object' ? input.headers : {}));
+      headers.set('x-adobe-form-hostname', window.location.hostname);
+      return originalFetch(input, { ...init, headers });
+    }
+    return originalFetch(input, init);
+  };
+}
+
 async function setupForm(formDef, {
   pathname, sheet, block, editMode = false,
 } = {}) {
@@ -524,6 +542,11 @@ async function setupForm(formDef, {
     const iframePath = window.frameElement ? window.parent.location.pathname
       : window.location.pathname;
     formDef.action = SUBMISSION_SERVICE + btoa(pathname || iframePath);
+  } else if (DEV_SUBMISSION_ACTION_TYPES.includes(actionType)) {
+    const pagePath = window.frameElement ? window.parent.location.pathname
+      : window.location.pathname;
+    formDef.action = DEV_SUBMISSION_SERVICE.replace(/\/$/, '') + (pathname || pagePath);
+    addHostnameHeaderForDevCollector();
   } else {
     formDef.action = getSubmitBaseUrl() + (formDef.action || '');
   }
