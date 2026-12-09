@@ -11,12 +11,13 @@ Files
 - `webhook-test.json`: both tabs in the multi-sheet JSON shape (reference only; DA builds this from the sheet).
 
 ## About the submit Action cell
-`blocks/form/form.js` and `transform.js` never read the `Action` column. The form's submit target is the
-link's path: `form.dataset.action = def.action || pathname.split('.json')[0]` (form.js:561), which is
-`/forms/webhook-test`. The dev call is then `DEV_SUBMISSION_SERVICE + /forms/webhook-test.json?sheet=shared-aem`
-(submit.js:84). So the Mailchimp value `ttps://...` (missing the `h`) is a harmless typo today. The webhook sheet
-uses the full, correct `https://main--garage-week-2026-winter--navneet-ag.aem.page/forms/webhook-test`, so it
-stays right if the column is ever read. The host in the call comes from the browser, not this cell.
+The collector (not `form.js`) reads it. For a sheet form it builds a Type -> Action map from the form tab and
+needs a non-empty `Action` on the row whose Type is `submit`; without it the submission is rejected with
+"Submit action URL not found in form definition". Any URL that is not SharePoint or Google Sheets sends it down
+the DA path, which reads the `submit-action-*` tabs. The sheet here uses
+`https://main--garage-week-2026-winter--navneet-ag.aem.page/forms/webhook-test`. `form.js` itself only uses the
+link's path: `DEV_SUBMISSION_SERVICE + /forms/webhook-test.json?sheet=shared-aem` (submit.js). The host in the
+call comes from the browser, not this cell.
 
 ## Steps in da.live (org navneet-ag, repo garage-week-2026-winter)
 1. Create the sheet `/forms/webhook-test` (New > Sheet).
@@ -42,6 +43,5 @@ stays right if the column is ever read. The host in the call comes from the brow
   (`aem-forms-shared/.../test/submissionUtil/da.test.js`: sheet keys, `:version` 3, `:names`, `:type: multi-sheet`)
   and `forms/contact-us.json`. Per-sheet `:colWidths`/`:private` keys, and whether `:names` lists `shared-aem`, are unconfirmed.
 - Whether the `Action`/blank-cell columns are emitted as empty strings; the real output may omit them.
-- That the deployed collector/reader accepts the `webhook` type: the local `baseValidator.js` `VALID_SUBMIT_TYPES`
-  has no `webhook` (email, spreadsheet, marketo, aep, mailchimp). A reader build with webhook is needed.
+- Nothing else outstanding: the dev collector runs a reader build that accepts `webhook` (sheet and inline forms).
 - The `textarea` Type is mapped to a multiline input in transform.js:207, form.js:138 renders it; not run in a browser.
