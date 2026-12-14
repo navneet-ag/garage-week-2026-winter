@@ -4,10 +4,11 @@ import { DEV_SUBMISSION_SERVICE } from '../../blocks/form/constant.js';
 // Nothing here goes to prod.
 export const COLLECTOR_BASE_URL = DEV_SUBMISSION_SERVICE.replace(/\/+$/, '');
 
-// The dev collector (1.10.2) has no /connections/* routes yet: it accepts only POST submissions.
-// While this is false the app makes no connection calls to it (a POST to /connections/... would
-// reach the submit handler). Set it to true once the connections API is deployed to dev.
-export const COLLECTOR_SUPPORTS_CONNECTIONS = false;
+// The dev collector (1.10.2) serves the Google start/currentAttempt/list routes and AEP
+// list/connect (IMS bearer required). AEP destination routes (schemas, destination,
+// test-submission) are not deployed yet and return 404.
+// Set this to false to make the app send nothing to the collector.
+export const COLLECTOR_SUPPORTS_CONNECTIONS = true;
 
 // Hosts allowed to override the collector base URL via ?api=; prevents sending
 // the IMS bearer to an arbitrary URL supplied in a link.
