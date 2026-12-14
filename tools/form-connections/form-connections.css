@@ -1,0 +1,209 @@
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 24px;
+    color: #222;
+    background: #f7f8fa;
+}
+
+#app {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 20px;
+    margin: 0 0 4px;
+}
+
+h2,
+h3 {
+    font-size: 16px;
+    margin: 24px 0 8px;
+}
+
+label {
+    display: block;
+    margin: 12px 0;
+    font-weight: 600;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    padding: 6px 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 6px 14px;
+    margin: 4px 8px 4px 0;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid #1473e6;
+    outline-offset: 3px;
+}
+
+.fc-primary {
+    background: #1473e6;
+    color: #fff;
+    border: 0;
+    border-radius: 16px;
+}
+
+.fc-primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.fc-tenant {
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.fc-banner {
+    background: #fff4ce;
+    padding: 4px 8px;
+    margin: 4px 0;
+}
+
+.fc-note,
+.fc-status {
+    color: #555;
+    margin: 8px 0;
+}
+
+.fc-error {
+    color: #c9252d;
+}
+
+.fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+}
+
+.fc-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #dfe3e8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 4%);
+    overflow-wrap: anywhere;
+}
+
+.fc-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fc-card-heading h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.fc-card-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #e6f4ea;
+    color: #137333;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fc-card-icon-image {
+    background: transparent;
+}
+
+.fc-card-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fc-card-content {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.fc-card button {
+    min-height: 36px;
+}
+
+.fc-badge {
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #ddd;
+}
+
+.fc-badge.connected {
+    background: #cdeccd;
+}
+
+.fc-add {
+    margin: 8px 0;
+}
+
+.fc-aep input,
+.fc-aep select,
+.fc-aep-destination input,
+.fc-aep-destination select,
+.fc-access input {
+    max-width: 100%;
+}
+
+.fc-access {
+    margin: 16px 0;
+}
+
+.fc-access summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.fc-aep-fields {
+    min-width: 0;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.fc-mapping-row {
+    border-bottom: 1px solid #dfe3e8;
+    padding-bottom: 12px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: monospace;
+    padding: 8px;
+}
+
+.fc-confirm input {
+    display: inline-block;
+    width: auto;
+    margin: 0 6px 0 0;
+}
+
+.fc-operator code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: #f1f3f4;
+    font-size: 0.9em;
+}
