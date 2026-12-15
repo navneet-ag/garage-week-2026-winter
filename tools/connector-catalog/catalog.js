@@ -1,4 +1,4 @@
-// Catalog entries for the Connector Catalog tool. Kept separate from form-connections
+// Catalog entries for the Integrations tool. Kept separate from form-connections
 // so that app is untouched. Icons are read from its icons folder.
 const icon = (file) => `/tools/form-connections/icons/${file}`;
 

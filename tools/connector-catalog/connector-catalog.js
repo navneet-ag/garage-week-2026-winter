@@ -87,7 +87,7 @@ function card(connector) {
 
 export default function init(root = document.getElementById('app')) {
   const grid = el('div', { class: 'cc-grid' });
-  const empty = el('p', { class: 'cc-empty', role: 'status', hidden: true }, 'No connectors match your search.');
+  const empty = el('p', { class: 'cc-empty', role: 'status', hidden: true }, 'No integrations match your search.');
   const render = (query = '') => {
     const q = query.trim().toLowerCase();
     const list = catalog.filter((c) => !q || `${c.name} ${c.summary}`.toLowerCase().includes(q));
@@ -95,13 +95,13 @@ export default function init(root = document.getElementById('app')) {
     empty.hidden = list.length > 0;
   };
   const search = el('input', {
-    type: 'search', class: 'cc-search-input', placeholder: 'Search connectors', 'aria-label': 'Search connectors',
+    type: 'search', class: 'cc-search-input', placeholder: 'Search integrations', 'aria-label': 'Search integrations',
   });
   search.addEventListener('input', () => render(search.value));
 
   root.replaceChildren(
-    el('h1', {}, 'Connectors'),
-    el('p', { class: 'cc-sub' }, 'Send form submissions to the tools your team already uses. Pick a connector to see what it does and try it on a form.'),
+    el('h1', {}, 'Integrations'),
+    el('p', { class: 'cc-sub' }, 'Send form submissions to the tools your team already uses. Pick an integration to see what it does and try it on a form.'),
     el(
       'div',
       { class: 'cc-bar' },

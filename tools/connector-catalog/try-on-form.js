@@ -26,9 +26,12 @@ export function buildFormJson(connector) {
   };
 }
 
-export function buildPage(connector) {
-  const json = escapeHtml(JSON.stringify(buildFormJson(connector), null, 2));
-  return `<body><header></header><main><div> <pre><code>${json}</code></pre></div></main><footer></footer></body>`;
+// The first call creates the page without the form code; the second adds it.
+export function buildPage(connector, withForm) {
+  const form = withForm
+    ? `<div class="form"><div><div><pre><code>${escapeHtml(JSON.stringify(buildFormJson(connector), null, 2))}</code></pre></div></div></div>`
+    : '';
+  return `<body><header></header><main><div> ${form}</div></main><footer></footer></body>`;
 }
 
 // The DA SDK handshake only completes if the SDK is loaded while the app iframe is loading,
@@ -46,18 +49,23 @@ async function getToken() {
   return sdk.token;
 }
 
-export default async function tryOnForm(connector) {
-  const token = await getToken();
+async function savePage(url, token, html) {
   const body = new FormData();
-  body.append('data', new Blob([buildPage(connector)], { type: 'text/html' }));
-  const path = `${ORG}/${SITE}/${FOLDER}/try-${connector.id}.html`;
-  const resp = await fetch(`${DA_ADMIN}/source/${path}`, {
+  body.append('data', new Blob([html], { type: 'text/html' }));
+  const resp = await fetch(url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
     body,
   });
   if (!resp.ok) throw new Error(`Could not create the form (${resp.status}).`);
-  const { source } = await resp.json();
+  return resp.json();
+}
+
+export default async function tryOnForm(connector) {
+  const token = await getToken();
+  const url = `${DA_ADMIN}/source/${ORG}/${SITE}/${FOLDER}/try-${connector.id}.html`;
+  await savePage(url, token, buildPage(connector, false));
+  const { source } = await savePage(url, token, buildPage(connector, true));
   if (!source?.editUrl) throw new Error('DA did not return an edit URL.');
   return source.editUrl;
 }
