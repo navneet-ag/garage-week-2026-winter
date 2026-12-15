@@ -76,7 +76,7 @@ function card(connector) {
       el('h3', {}, connector.name),
     ),
     el('p', { class: 'cc-summary' }, connector.summary),
-    tryButton(connector, 'cc-secondary'),
+    tryButton(connector, 'cc-primary'),
   );
   node.addEventListener('click', (e) => { if (!e.target.closest('button')) open(e); });
   node.addEventListener('keydown', (e) => {
