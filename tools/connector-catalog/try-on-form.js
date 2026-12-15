@@ -29,7 +29,7 @@ export function buildFormJson(connector) {
 // The first call creates the page without the form code; the second adds it.
 export function buildPage(connector, withForm) {
   const form = withForm
-    ? `<pre><code>${escapeHtml(JSON.stringify(buildFormJson(connector), null, 2))}</code></pre>`
+    ? `<div class="form"><div><div><pre><code>${escapeHtml(JSON.stringify(buildFormJson(connector), null, 2))}</code></pre></div></div></div>`
     : '';
   return `<body><header></header><main><div> ${form}</div></main><footer></footer></body>`;
 }
