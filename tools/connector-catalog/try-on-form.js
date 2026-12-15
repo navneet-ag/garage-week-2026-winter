@@ -32,8 +32,10 @@ export function buildPage(connector) {
 }
 
 async function getToken() {
+  // The SDK's default export is a promise that resolves to { context, token, actions }.
   // eslint-disable-next-line import/no-unresolved
-  const { default: sdk } = await import('https://da.live/nx/utils/sdk.js');
+  const { default: sdkPromise } = await import('https://da.live/nx/utils/sdk.js');
+  const sdk = await sdkPromise;
   if (!sdk.token) throw new Error('Not signed in to DA. Open this tool from da.live.');
   return sdk.token;
 }
