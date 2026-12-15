@@ -2,7 +2,7 @@
 // so that app is untouched. Icons are read from its icons folder.
 const icon = (file) => `/tools/form-connections/icons/${file}`;
 
-export default [
+const entries = [
   {
     id: 'google-sheet',
     actionName: 'googlesheet',
@@ -84,3 +84,9 @@ export default [
     details: 'Turn form submissions into items on a monday.com board so requests, leads and tasks land directly in your team\'s workflow.',
   },
 ];
+
+// Shown first, in this order; everything else follows in the order listed above.
+const FIRST = ['google-drive', 'monday', 'mailchimp', 'azureblob', 'salesforce'];
+const rank = (id) => (FIRST.includes(id) ? FIRST.indexOf(id) : FIRST.length);
+
+export default [...entries].sort((a, b) => rank(a.id) - rank(b.id));
