@@ -31,12 +31,18 @@ export function buildPage(connector) {
   return `<body><header></header><main><div> <pre><code>${json}</code></pre></div></main><footer></footer></body>`;
 }
 
+// The DA SDK handshake only completes if the SDK is loaded while the app iframe is loading,
+// so start it when this module is evaluated, not on the first click.
+// eslint-disable-next-line import/no-unresolved
+const sdkReady = import('https://da.live/nx/utils/sdk.js').then((m) => m.default);
+sdkReady.catch(() => {});
+
 async function getToken() {
-  // The SDK's default export is a promise that resolves to { context, token, actions }.
-  // eslint-disable-next-line import/no-unresolved
-  const { default: sdkPromise } = await import('https://da.live/nx/utils/sdk.js');
-  const sdk = await sdkPromise;
-  if (!sdk.token) throw new Error('Not signed in to DA. Open this tool from da.live.');
+  const timeout = new Promise((resolve, reject) => {
+    setTimeout(() => reject(new Error('Could not reach DA. Open this tool from da.live.')), 10000);
+  });
+  const sdk = await Promise.race([sdkReady, timeout]);
+  if (!sdk?.token) throw new Error('Not signed in to DA. Open this tool from da.live.');
   return sdk.token;
 }
 
